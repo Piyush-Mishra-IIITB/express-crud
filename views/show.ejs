@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>all content</h1>
+   <%for(let i of list){%>
+    <div>
+        <h1>id:<%=i.id%></h1>
+        <h2>username:<%=i.username%></h2>
+        <h4>content:<%=i.content%></h4>
+        <a href="/post/<%= i.id %>">see in brief</a><br>
+        <a href="/post/<%= i.id %>/update">update the content</a>
+        <form method="post" action="/post/<%= i.id %>?_method=delete"><button>delete</button></form>
+    </div>
+   <%}%>
+   <a href="http://localhost:8080/post/new">Create new post</a>
+</body>
+</html>
